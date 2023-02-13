@@ -1,1 +1,1 @@
-This repository demonstrates different ways of locking reosurces in Java.
+This repository demonstrates different ways of locking resources in Java.
