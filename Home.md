@@ -1,1 +1,1 @@
-Welcome to the java-locks wiki!
+This repository demonstrates different ways of locking reosurces in Java.
