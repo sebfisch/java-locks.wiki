@@ -147,4 +147,5 @@ locking accounts with lower numbers first.
 
 Intrinsic locks are a convenient way to synchronize access to shared resources.
 They should be preferred over more complex options
-unless their more flexibility is required, for example during lock aquisition.
+unless more flexibility is required, for example during lock aquisition,
+or more complex options have been demonstrated to be more efficient for a specific use case.
