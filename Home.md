@@ -44,15 +44,3 @@ no money is deposited in the target account.
 
 Apart from implementing locked versions of all `Account` methods,
 we will also override the `transfer` method of the `Bank` interface with a locked version.
-We use the following [abstract base class](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/AbstractBank.java) for our bank implementations,
-which stores a list of all created accounts.
-
-```java
-public abstract class AbstractBank<A extends Bank.Account> implements Bank<A> {
-  protected final List<A> accounts = new ArrayList<>();
-  protected A registeredAccount(A account) {
-    accounts.add(account);
-    return account;
-  }
-}
-```

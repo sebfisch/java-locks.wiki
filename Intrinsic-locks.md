@@ -6,24 +6,23 @@ Programmers can use the `synchronized` keyword to limit the number of threads th
 
 The [IntrinsicBank](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/IntrinsicBank.java) class implements banks with accounts that are synchronized using intrinsic locks.
 
-When creating an account,
-it is registered in the list of all created accounts using the base class.
-
-```java
-  @Override
-  public Account createAccount() {
-    return registeredAccount(new Account());
-  }
-```
-
-The nested `Account` class stores the account balance which is initialized as zero.
+The nested `Account` class stores an immutable and unique account number
+and the mutable account balance which is initialized as zero.
 
 ```java
   static class Account implements Bank.Account {
+    private final int number;
     private int balance;
-    public Account() {
-      balance = 0;
+
+    public Account(int number) {
+      this.number = number;
+      this.balance = 0;
     }
+
+    public int number() {
+      return number;
+    }
+
     // more definitions follow
   }
 ```
@@ -77,7 +76,7 @@ just like we did with the `Account` methods.
 ```java
   @Override
   synchronized public void transfer(Account from, Account to, int amount) throws InsufficientFundsException {
-    super.transfer(from, to, amount);
+    Bank.super.transfer(from, to, amount);
   }
 ```
 
@@ -99,7 +98,7 @@ we can guard the call to the default implementation using two `synchronized` sta
   public void transfer(Account from, Account to, int amount) throws InsufficientFundsException {
     synchronized (from) {
       synchronized (to) {
-        super.transfer(from, to, amount);
+        Bank.super.transfer(from, to, amount);
       }
     }
   }
@@ -114,28 +113,38 @@ If the thread holding the lock for the second account is itself waiting for the 
 The described situation is possible, for example,
 if two threads execute bank transfers in opposite directions.
 
+In a deadlock with intrinsic locks the only remedy is to kill the JVM,
+because threads blocked on intrinsic locks cannot be interrupted.
+As a consequence,
+the only sensible solution is to prevent deadlocks from happening in the first place.
+
 ### Deadlock prevention
 
 A common strategy to prevent deadlocks is to always take multiple locks in a fixed order.
-We can implement this strategy by ordering accounts by their position in the list of registered accounts.
+We can implement this strategy ordering accounts by their number,
+locking accounts with lower numbers first.
 
 ```java
   @Override
   public void transfer(Account from, Account to, int amount) throws InsufficientFundsException {
-    if (accounts.indexOf(from) <= accounts.indexOf(to)) {
+    if (from.number() <= to.number()) {
       synchronized (from) {
         synchronized (to) {
-          super.transfer(from, to, amount);
+          Bank.super.transfer(from, to, amount);
         }
       }
     } else {
       synchronized (to) {
         synchronized (from) {
-          super.transfer(from, to, amount);
+          Bank.super.transfer(from, to, amount);
         }
       }
     }
   }
 ```
 
-Although it is also a shared resource, we do not additionally synchronize access to the `accounts` list, because registered accounts never change their position, once added to the list.
+## Summary
+
+Intrinsic locks are a convenient way to synchronize access to shared resources.
+They should be preferred over more complex options
+unless their more flexibility is required, for example during lock aquisition.
