@@ -21,7 +21,7 @@ As an example for a shared resource, we will implement bank accounts and synchro
 ```
 
 The interface for bank accounts is wrapped in an interface for banks which provide a method `createAccount` to create new accounts.
-[]`InsufficientFundsException`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/InsufficientFundsException.java) is an empty subclass of `Exception`
+[`InsufficientFundsException`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/InsufficientFundsException.java) is an empty subclass of `Exception`
 used to signal that the current `balance` does not allow to `withdraw` the specified `amount`.
 
 Synchronization is required when transferring money from one account to another.
