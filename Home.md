@@ -23,10 +23,10 @@ The interface for bank accounts is wrapped in an interface for banks which provi
 Synchronization is required when transferring money from one account to another.
 Otherwise, multiple threads might read the current balance of the same account
 before they transfer money to another account and then update this balance.
-As a result, only the last update would take effect --
+As a result, only the last update would take effect,
 a [race condition](https://en.wikipedia.org/wiki/Race_condition).
 
-The [`Bank`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Bank.java) interface contains a default implementation of the `transfer` method that is not synchronized.
+The interface [`Bank<A extends Bank.Account>`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Bank.java) contains a default implementation of the `transfer` method that is not synchronized.
 
 ```java
   default void transfer(A from, A to, int amount) throws InsufficientFundsException {
