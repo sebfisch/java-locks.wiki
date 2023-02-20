@@ -107,7 +107,7 @@ we can guard the call to the default implementation using two `synchronized` sta
 This implementation successfully prevents race conditions when accessing accounts,
 but it has a different problem.
 A thread might successfully aquire the intrinsic lock for the first account
-but block when trying to aquire the second account.
+but block when trying to aquire the lock for the second account.
 In this case it would hold the lock for the first account as long as it is waiting for the second.
 If the thread holding the lock for the second account is itself waiting for the lock on the first account, both threads would wait for each other in a [deadlock](https://en.wikipedia.org/wiki/Deadlock).
 The described situation is possible, for example,
