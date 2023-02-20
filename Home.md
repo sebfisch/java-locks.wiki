@@ -8,6 +8,8 @@ This repository demonstrates different ways of locking resources in Java.
 
 The mentioned features are documented here using examples that demonstrate how and when to use them.
 
+## Bank accounts
+
 As an example for a shared resource, we will implement bank accounts and synchronize access to them in different ways.
 
 ```java
@@ -19,6 +21,8 @@ As an example for a shared resource, we will implement bank accounts and synchro
 ```
 
 The interface for bank accounts is wrapped in an interface for banks which provide a method `createAccount` to create new accounts.
+[]`InsufficientFundsException`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/InsufficientFundsException.java) is an empty subclass of `Exception`
+used to signal that the current `balance` does not allow to `withdraw` the specified `amount`.
 
 Synchronization is required when transferring money from one account to another.
 Otherwise, multiple threads might read the current balance of the same account
@@ -35,5 +39,20 @@ The interface [`Bank<A extends Bank.Account>`](https://github.com/sebfisch/java-
   }
 ```
 
-Apart from implementing locked versions of all account methods,
-we will override the `transfer` method with locked versions.
+If the withdrawal fails due to insufficient funds in the source account,
+no money is deposited in the target account.
+
+Apart from implementing locked versions of all `Account` methods,
+we will also override the `transfer` method of the `Bank` interface with a locked version.
+We use the following [abstract base class](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/AbstractBank.java) for our bank implementations,
+which stores a list of all created accounts.
+
+```java
+public abstract class AbstractBank<A extends Bank.Account> implements Bank<A> {
+  protected final List<A> accounts = new ArrayList<>();
+  protected A registeredAccount(A account) {
+    accounts.add(account);
+    return account;
+  }
+}
+```
