@@ -12,11 +12,10 @@ and the mutable account balance which is initialized as zero.
 ```java
   static class Account implements Bank.Account {
     private final int number;
-    private int balance;
+    private int balance = 0;
 
     public Account(int number) {
       this.number = number;
-      this.balance = 0;
     }
 
     public int number() {
@@ -153,6 +152,7 @@ locking accounts with lower numbers first.
 Intrinsic locks can be used with [guarded blocks](https://docs.oracle.com/javase/tutorial/essential/concurrency/guardmeth.html) to coordinate different threads which is useful in producer/consumer scenarios.
 Threads holding an intrinsic lock can call the `wait` method on the object associated with the held lock to release it to other threads.
 Another thread holding the lock can call `notify` (or `notifyAll`), waking up one (or all) waiting threads to be resumed when the lock is released.
+It is customary to prefer `notifyAll` over `notify` to ensure that at least one notified thread can make progress, if threads may wait for different reasons.
 
 We will not discuss examples of thread coordination in detail but briefly mention alternatives to `wait` and `notify` when discussing explicit locks.
 
