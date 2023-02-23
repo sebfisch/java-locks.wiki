@@ -1,6 +1,6 @@
 The [`ReentrantLock`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) class implements locks with a behaviour similar to intrinsic locks but with more flexibility in lock aquisition and release.
 
-Instances of `ReentrantLock` do not require a block structure to be aquired (at the beginning of the block) and relased (at the end of the block) like intrinsic blocks.
+Instances of `ReentrantLock` do not require a block structure to be aquired (at the beginning of the block) and relased (at the end of the block) like intrinsic locks.
 While a block structure is often natural, it would be possible to aquire an explicit lock in one method and release it in another.
 The added flexibility is paired with added responsibility,
 because explicit locks are not released automatically
@@ -112,22 +112,23 @@ Refactor `transfer` to use `tryLock` with a small random timeout each time it is
 
 ## Thread coordination
 
-Explicit locks support thread coordination via associted [`conditions`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/Condition.html).
+Explicit locks support thread coordination via associated [`conditions`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/Condition.html).
 Conditions can be created with the `newCondition` method defined by `ReentrantLock`.
 They provide methods `await`, `signal`, and `signalAll` corresponding to `wait`, `notify`, and `notifyAll` used with intrinsic locks.
-There are different variants of `await` for preventing interruptions and using timeouts.
+There are more variants of `await` for preventing interruptions and using timeouts.
 
 Unlike with intrinsic locks,
 there can be more than one condition associated with an explicit lock.
-In a producer/consumer scenario this is useful to wait more granually for different reasons.
+In a producer/consumer scenario this is useful to wait for different reasons.
 For example,
 a consumer may wait for items to be produced
 and a producer may wait for space to be available for new items.
 If they call `await` on different conditions,
-producers and consumers can be `signal`ed independently
+producers and consumers can be signaled independently
 depending on which condition is satisfied.
 As a consequence, we can signal only one waiting thread
-that is guaranteed to be able to make progress.
+that is guaranteed to be able to make progress
+and prevent other threads from being woken up only to be suspended again immediately.
 
 ## Summary
 
