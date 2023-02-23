@@ -22,6 +22,13 @@ The nested `Account` class holds an explicit lock.
   }
 ```
 
+The is an alternative constructor that accepts a `boolean` as argument,
+specifying a fairness policy.
+When passing `true`, locks favor granting access to to the longest waiting thread,
+while otherwise there is no particular access order.
+Fairness does come at a cost but can be used
+when lock aquisition times vary too much.
+
 ### Ensuring lock release
 
 It is idiomatic to wrap guarded code with `try/finally` directly after aquiring an explicit lock
