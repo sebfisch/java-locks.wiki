@@ -54,3 +54,5 @@ we will also override the `transfer` method of the `Bank` interface with a locke
 ### Timed lock aquisition
 
 ### The light switch problem
+
+## Discussion
