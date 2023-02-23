@@ -7,7 +7,7 @@ As a consequence, multiple threads reading a shared resource do not block each o
 which can be beneficial when the resource is read often and written to rarely.
 
 A thread holding the write lock can _downgrade_ it by aquiring a read lock and then releasing the write lock.
-However, upgrading a read lock (by aquiring a write lock when hildung a read lock) is not supported.
+However, upgrading a read lock (by aquiring a write lock when holding a read lock) is not supported.
 
 Read-write locks are used in a similar way to explicit reentrant locks.
 They also support a fairness policy to serve threads in approximate arrival order with a twist:
