@@ -104,6 +104,11 @@ we can guard the call to the default implementation using two `synchronized` sta
   }
 ```
 
+Intrinsic locks are _reentrant_
+which means that they can be aquired again when they are already held.
+This is important for the implementation of `transfer`
+because `Bank.super.transfer` calls synchronized methods itself.
+
 This implementation successfully prevents race conditions when accessing accounts,
 but it has a different problem.
 A thread might successfully aquire the intrinsic lock for the first account
@@ -142,6 +147,14 @@ locking accounts with lower numbers first.
     }
   }
 ```
+
+## Thread coordination
+
+Intrinsic locks can be used with [guarded blocks](https://docs.oracle.com/javase/tutorial/essential/concurrency/guardmeth.html) to coordinate different threads which is useful in producer/consumer scenarios.
+Threads holding an intrinsic lock can call the `wait` method on the object associated with the held lock to release it to other threads.
+Another thread holding the lock can call `notify` (or `notifyAll`), waking up one (or all) waiting threads to be resumed when the lock is released.
+
+We will not discuss examples of thread coordination in detail but briefly mention alternatives to `wait` and `notify` when discussing explicit locks.
 
 ## Summary
 
