@@ -3,7 +3,8 @@ But unlike the other lock implementations, stamped locks are not reentrant.
 Repeated write lock aquisitions by the same thread block and the methods for lock aquisition return a so called stamp that must be used for lock release.
 
 A more important use of the stamps is for so called optimistic read access.
-Stamped locks provide a method `tryOptimisticRead` that does not aquire the read lock but returns a stamp.
+Stamped locks provide a method `tryOptimisticRead` that does not aquire the read lock
+but still returns a stamp.
 The stamp can later be passed to the method `validate` to check if the write lock has been aquired
 in the meantime.
 If `validate` returns `true` optimistic read access can be completed without aquiring a lock.
