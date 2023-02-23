@@ -46,3 +46,11 @@ no money is deposited in the target account.
 
 Apart from implementing locked versions of all `Account` methods,
 we will also override the `transfer` method of the `Bank` interface with a locked version.
+
+## Performance tests
+
+## Tasks
+
+### Timed lock aquisition
+
+### The light switch problem
