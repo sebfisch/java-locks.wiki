@@ -104,6 +104,8 @@ This implementation calls `Bank.super.transfer` when both locks have been aquire
 For this to work, it is, again, important that the lock implementation is _reentrant_
 because the default implementation calls `withdraw` and `deposit` which aquire the locks again.
 
+### Timed lock aquisition
+
 When one of the locks is held by another thread,
 the implementation loops (potentially indefinitely) until both locks can be aquired.
 To prevent [spinning](https://en.wikipedia.org/wiki/Busy_waiting) `tryLock` can be called with additional arguments specifying a timeout.
@@ -112,10 +114,6 @@ When specifying a timeout,
 but waits until the lock is released or the timeout expires.
 Like `lockInterruptibly`, `tryLock` with a timeout throws an `InterruptedException`
 if the thread is interrupted while waiting to aquire the lock.
-
-### Task: timed lock aquisition
-
-Refactor `transfer` to use `tryLock` with a small random timeout each time it is called.
 
 ## Thread coordination
 
