@@ -63,7 +63,7 @@ In all scenarios a random selection of 10 created bank accounts is accessed conc
 The total number of submitted tasks is 10 million.
 The read-only and write-only scenarios perform only balance checks and only transfers, respectively.
 There are two more scenarios performing either balance checks or transfers predominantly
-with a ratio of 100 to 1.
+with a ratio of 10000 to 1.
 A fifth scenario performs the same number of balance checks and transfers.
 
 The following figure shows median run times in milliseconds
@@ -81,7 +81,7 @@ These tasks are designed to explore the interface of explicit locks and check th
 
 ### Performance test
 
-Run the [`Simulation`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Simulation.java) on your own machine and compare your results.
+Run the [`Simulation`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Simulation.java) on your own machine and compare the results.
 Adjust the `NUMBER_OF_THREADS` or use different implementaitons of `ExecutorService` and observe performance differences.
 Experiment with different ratios of read and write tasks and note your findings.
 
@@ -94,17 +94,19 @@ Use `tryLock` with a small random timeout to avoid spinning when locks are held 
 
 Simulate a variant of the [Light Switch Problem](https://www.youtube.com/watch?v=-UBDRX6bk-A)
 where all people flip light switches concurrently.
-Implement it using a suitable falvor of explicit locks and then compare it with [my implementation](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/lights/LightSwitches.java) using intrinsic locks.
+Implement it using a suitable flavor of explicit locks and then compare it with [my implementation](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/lights/LightSwitches.java) using intrinsic locks.
 
 ## Discussion
 
 ### Alternative bank interface
 
 Instead of on banks,
-we could also implement a `transfer` method (with a soingle argument) on accounts.
+we could also implement a `transfer` method (with a single argument) on accounts.
 How would such a change affect the implementation with respect to deadlock prevention?
 
 ### Extra flexibility of explicit locks
 
-Discuss different scenarios from your own experience
-where the extra flexibility of explicit locks is useful.
+Discuss scenarios from your own experience
+where the extra features of explicit locks
+for lock aquisition and thread coordination
+might be useful.
