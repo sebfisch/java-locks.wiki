@@ -50,16 +50,13 @@ we will also override the `transfer` method of the `Bank` interface with a locke
 
 ## Performance tests
 
-To get an impression[^jmh] of performance differences between the different implementations,
+To get an impression of performance differences between the different implementations,
 there is a [test program](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Simulation.java) simulating different scenarios of accessing bank accounts.
+More serious performance tests should be performed with the [Java Microbenchmark Harness (JMH)](https://github.com/openjdk/jmh).
 
-[^jmh]: More serious performance tests should be performed with the [Java Microbenchmark Harness (JMH)](https://github.com/openjdk/jmh).
-
-The simulation uses an [`ExecutorService`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html) to execute transfers and balance checks between different accounts with a pool of 16 threads.[^pools]
+The simulation uses an [`ExecutorService`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html) to execute transfers and balance checks between different accounts with a pool of 16 threads.
 The read operations use a lock-free [`LongAdder`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) to accumulate balances.
 Atomic classes like `LongAdder` are out of scope for this overview but an interesting alternative to locked resources for thread-safe programming.
-
-[^pools]: We use `Executors.newFixedThreadPool` because `Executors.newCachedThreadPool` was several orders of magniture slower in our simulation.
 
 The simulation is executed for all bank implementations using five different scenarios.
 In all scenarios a random selection of 10 created bank accounts is accessed concurrently.
@@ -85,7 +82,7 @@ These tasks are designed to explore the interface of explicit locks and check th
 ### Performance test
 
 Run the [`Simulation`](https://github.com/sebfisch/java-locks/blob/latest/src/main/java/sebfisch/accounts/Simulation.java) on your own machine and compare your results.
-Adjust the `NUMBER_OF_THREADS` and observe performance differences.
+Adjust the `NUMBER_OF_THREADS` or use different implementaitons of `ExecutorService` and observe performance differences.
 Experiment with different ratios of read and write tasks and note your findings.
 
 ### Timed lock aquisition
@@ -109,5 +106,5 @@ How would such a change affect the implementation with respect to deadlock preve
 
 ### Extra flexibility of explicit locks
 
-Discuss different scenarios from you own experience
+Discuss different scenarios from your own experience
 where the extra flexibility of explicit locks is useful.
