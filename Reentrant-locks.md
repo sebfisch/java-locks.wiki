@@ -1,6 +1,6 @@
 The [`ReentrantLock`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) class implements locks with a behaviour similar to intrinsic locks but with more flexibility in lock aquisition and release.
 
-Instances of `ReentrantLock` do not require a block structure to be aquired (at the beginning of the block) and relased (at the end of the block) like intrinsic locks.
+Instances of `ReentrantLock` do not require a block structure to be aquired (at the beginning of the block) and released (at the end of the block) like intrinsic locks.
 While a block structure is often natural, it would be possible to aquire an explicit lock in one method and release it in another.
 The added flexibility is paired with added responsibility,
 because explicit locks are not released automatically
